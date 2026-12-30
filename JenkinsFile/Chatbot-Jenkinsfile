@@ -48,9 +48,17 @@ pipeline{
             } 
         }
         stage('OWASP FS SCAN') {
+
             steps {
-                dependencyCheck additionalArguments: '--scan ./ --disableYarnAudit --disableNodeAudit', odcInstallation: 'dp-check'
+                dependencyCheck(
+                dependencyCheck additionalArguments: '--scan ./ --disableYarnAudit --disableNodeAudit', 
+                odcInstallation: 'dp-check'
                 dependencyCheckPublisher pattern: '**/dependency-check-report.xml'
+                nvdCredentialsId: 'nvd-api-key'
+            )
+            dependencyCheckPubliisher(
+                pattern: '**/dependency-check-report.xml'
+            )
             }
         }
         stage('TRIVY FS SCAN') {

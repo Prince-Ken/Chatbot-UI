@@ -51,9 +51,9 @@ pipeline{
 
             steps {
                 dependencyCheck(
-                dependencyCheck additionalArguments: '--scan ./ --disableYarnAudit --disableNodeAudit', 
-                odcInstallation: 'dp-check'
-                dependencyCheckPublisher pattern: '**/dependency-check-report.xml'
+                additionalArguments: '--scan ./ --disableYarnAudit --disableNodeAudit', 
+                odcInstallation: 'dp-check',
+                dependencyCheckPublisher pattern: '**/dependency-check-report.xml',
                 nvdCredentialsId: 'nvd-api-key'
             )
             dependencyCheckPubliisher(

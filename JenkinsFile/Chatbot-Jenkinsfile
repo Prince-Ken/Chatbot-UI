@@ -86,7 +86,7 @@ pipeline {
                 sh '''
                     trivy fs \
                 --format json \
-                --output trivyfs.json.
+                --output trivyfs.json .
                 '''
             }
         }

@@ -43,7 +43,7 @@ pipeline {
             steps {
                 withSonarQubeEnv('sonar-server') {
                     sh '''
-                    $SCANNER_HOME / bin / sonar - scanner \
+                    $SCANNER_HOME/bin/sonar-scanner \
                     -Dsonar.projectName=Chatbot \
                     -Dsonar.projectKey=Chatbot
                     '''

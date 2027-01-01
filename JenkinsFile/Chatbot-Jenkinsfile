@@ -66,8 +66,8 @@ pipeline {
             steps {
                 dependencyCheck(
                     additionalArguments: '''
-                        --scan./
-                    --format XML
+                        --scan ./
+                        --format XML
                         --disableYarnAudit
                         --disableNodeAudit
                     ''',

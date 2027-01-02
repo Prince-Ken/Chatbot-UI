@@ -122,7 +122,7 @@ pipeline {
         stage('Remove Container') {
             steps {
                 sh '''
-                if docker container inspect chatbot > /dev/null 2 >& 1; then
+                if docker container inspect chatbot > /dev/null 2>&1; then
                         docker stop chatbot
                         docker rm chatbot
                 fi

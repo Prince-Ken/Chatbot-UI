@@ -137,30 +137,37 @@ pipeline {
                 '''
             }
         }
+stage('Deploy to Kubernetes') {
+    steps {
+        withAWS(
+            credentials: 'aws-cred',
+            region: 'eu-north-1'
+        ) {
+            sh '''
+                set -eu
 
-        stage('Deploy to Kubernetes') {
-            steps {
-                withAWS(
-                    credentials: 'aws-cred',
-                    region: 'eu-north-1'
-                ) {
-                    withKubeConfig(
-                        caCertificate: '',
-                        clusterName: '',
-                        contextName: '',
-                        credentialsId: 'aws-cred',
-                        namespace: '',
-                        restrictKubeConfigAccess: true,
-                        serverUrl: ''
-                    ) {
-                        sh '''
-                        sed - i "s|image: .*|image: $DOCKER_IMAGE:$IMAGE_TAG|"  k8s/chatbot-ui.yaml
+                TMP_DIR=$(mktemp -d)
+                trap 'rm -rf "$TMP_DIR"' EXIT
 
-                            kubectl apply - f k8s/chatbot-ui.yaml
-                        '''
-                    }
-                }
-            }
+                export KUBECONFIG="$TMP_DIR/config"
+
+                aws eks update-kubeconfig \
+                    --region eu-north-1 \
+                    --name interesting-country-crow \
+                    --kubeconfig "$KUBECONFIG"
+
+                kubectl get nodes
+
+                sed "s|image: ${DOCKER_IMAGE}:.*|image: ${DOCKER_IMAGE}:${IMAGE_TAG}|" \
+                    k8s/chatbot-ui.yaml > "$TMP_DIR/chatbot-ui.yaml"
+
+                grep -F "image: ${DOCKER_IMAGE}:${IMAGE_TAG}" \
+                    "$TMP_DIR/chatbot-ui.yaml"
+
+                kubectl apply -f "$TMP_DIR/chatbot-ui.yaml"
+            '''
         }
+    }
+}
     }
 }

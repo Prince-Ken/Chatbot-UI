@@ -148,7 +148,7 @@ pipeline {
                         caCertificate: '',
                         clusterName: '',
                         contextName: '',
-                        credentialsId: 'k8s',
+                        credentialsId: 'aws-cred',
                         namespace: '',
                         restrictKubeConfigAccess: true,
                         serverUrl: ''

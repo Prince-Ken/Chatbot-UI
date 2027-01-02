@@ -133,7 +133,7 @@ pipeline {
         stage('Deploy to Container') {
             steps {
                 sh '''
-                    docker run - d --name chatbot  -p 3002:3000 -e ALLOW_SERVER_OPENAI_API_KEY=false $DOCKER_IMAGE:$IMAGE_TAG
+                    docker run -d --name chatbot  -p 3002:3000 -e ALLOW_SERVER_OPENAI_API_KEY=false $DOCKER_IMAGE:$IMAGE_TAG
                 '''
             }
         }
